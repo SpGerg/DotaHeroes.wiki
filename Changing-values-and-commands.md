@@ -1,4 +1,4 @@
-# Changing values
+# Changing values and commands
 
 All items, heroes, abilities take values ​​from the config and you can easily change them.
 
