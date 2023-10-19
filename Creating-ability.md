@@ -163,13 +163,18 @@ public class GreaterBash : PassiveAbility, ILevelValues
             total_damage = ((attacker.HeroStatistics.Speed.Speed / 100) * Values["damage_from_speed"][Level]);
         }
 
-            var effect = new Stun(target);
+        var effect = new Stun(target);
 
-            target.EnableEffect(effect, (float)Values["stun"][Level]);
+        target.EnableEffect(effect, (float)Values["stun"][Level]);
 
-            target.TakeDamage(attacker, total_damage, DamageType.Magical);
+        target.TakeDamage(attacker, total_damage, DamageType.Magical);
 
-            Audio.Play(Owner.Player.Position, SoundsPath + "\\bash.ogg", 75f, false, Owner.Player);
+        Audio.Play(Owner.Player.Position, SoundsPath + "\\bash.ogg", 75f, false, Owner.Player);
     }
 }
 ```
+
+## ILevelValues
+In Values ​​your values ​​will be located in ascending order (from level 1 to level N).
+
+HeroLevelToLevelUp at levels and above which you can upgrade the ability.
