@@ -178,3 +178,12 @@ public class GreaterBash : PassiveAbility, ILevelValues
 In Values ​​your values ​​will be located in ascending order (from level 1 to level N).
 
 HeroLevelToLevelUp at levels and above which you can upgrade the ability.
+
+## ICost, IDamage
+Their presence is explained below.
+
+And also, values ​​below will be automatically set after level up:
+* cooldown
+* damage
+* mana_cost
+* health_cost
