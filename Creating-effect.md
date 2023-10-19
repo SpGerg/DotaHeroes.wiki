@@ -33,3 +33,5 @@ effect.EffectResistance = Values["extra_effect_resistance"][Level];
 hero.EnableEffect(effect, (float)Values["duration"][Level]);
 ```
 You can set duration (or second argument) and other values before enabling.
+
+And also you can damage block interface.
