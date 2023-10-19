@@ -6,3 +6,5 @@
 * [Creating effect](https://github.com/SpGerg/DotaHeroes/wiki/Creating-effect)
 # For server owners
 * [Changing values and commands](https://github.com/SpGerg/DotaHeroes/wiki/Changing-values-and-commands)
+# For players
+* [Player commands](https://github.com/SpGerg/DotaHeroes/wiki/Player-commands)
