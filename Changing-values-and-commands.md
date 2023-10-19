@@ -24,19 +24,19 @@ You can change heroes have abilities, attributes, etc.
 
 # Admin commands (/hero_admin)
 
-## hero_dummy
+* hero_dummy
 
 Creates an NPC with a hero
 
-## info
+* info
 
 Get info about hero
 
-## set_hero
+* set_hero
 
 Set player hero
 
-## statistics
+* statistics
 
 Add statistics to player.
 
