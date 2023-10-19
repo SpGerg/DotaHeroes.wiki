@@ -55,5 +55,6 @@ If you want your product to provide the following statistics:
 * Armor (IArmorModifier),
 
 * Accuracy (IAccuracyModifier).
+
 You need to inherit from the interfaces I wrote next to the modifier.
 You can also add them using statistics. But these modifiers work with effects (and possibly abilities in the future).
