@@ -42,12 +42,18 @@ You can also add passive abilities, ingredients, items from this item, cost and 
 
 ## IModifier
 If you want your product to provide the following statistics:
-Evasion (IEvasonModifier),
-negative armor (INegativeArmorModifier),
-resistance (IResistanceModifier),
-speed (ISpeedModifier),
-blind (IBlindModifier),
-armor (IArmorModifier),
-accuracy (IAccuracyModifier).
+* Evasion (IEvasonModifier),
+
+* Negative armor (INegativeArmorModifier),
+
+* Resistance (IResistanceModifier),
+
+* Speed (ISpeedModifier),
+
+* Blind (IBlindModifier),
+
+* Armor (IArmorModifier),
+
+* Accuracy (IAccuracyModifier).
 You need to inherit from the interfaces I wrote next to the modifier.
 You can also add them using statistics. But these modifiers work with effects (and possibly abilities in the future).
