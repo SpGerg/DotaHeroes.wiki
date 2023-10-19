@@ -1,21 +1,21 @@
 # Player commands (.hero)
 
-## attack
+* attack
 Attack target.
 
-## buy_item
+* buy_item
 Buying item
 
-## inventory
+* inventory
 Show items and his index
 
-## level_up
+* level_up
 Level up ability
 
-## Sell item
+* Sell item
 Sell item
 
-## use_ability
+* use_ability
 Using hero ability or item ability
 
 You can learn how to use a commands by writing the command without arguments.
