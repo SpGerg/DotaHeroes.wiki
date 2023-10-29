@@ -27,14 +27,14 @@ public class Bulldoze : ActiveAbility, ILevelValues
 
     public static string SoundsPath = Plugin.Instance.SoundsPath + "\\spirit_breaker\\bulldoze";
 
-    protected override bool Execute(Hero hero, ArraySegment<string> arguments, out string response)
+    protected override bool Execute(ArraySegment<string> arguments, out string response)
     {
-        var effect = new Effects.SpiritBreaker.Bulldoze(hero);
+        var effect = new Effects.SpiritBreaker.Bulldoze(Owner);
         effect.EffectResistance = Values["extra_effect_resistance"][Level];
 
         hero.EnableEffect(effect, (float)Values["duration"][Level]);
 
-        Audio.Play(hero.Player.Position, SoundsPath + "\\activate.ogg", 75f, false, hero.Player);
+        Audio.Play(Owner.Player.Position, SoundsPath + "\\activate.ogg", 75f, false, Owner.Player);
 
         response = "Bulldoze has been activated.";
         return true;
@@ -67,21 +67,21 @@ public class UnholyStrength : ToggleAbility
 
     public UnholyStrength() : base() { }
 
-    public override bool Activate(Hero hero, ArraySegment<string> arguments, out string response)
+    public override bool Activate(ArraySegment<string> arguments, out string response)
     {
-        hero.HeroStatistics.AddOrReduceStatistics(Values, false);
+        Owner.HeroStatistics.AddOrReduceStatistics(Values, false);
 
-        Timing.RunCoroutine(DamageCoroutine(hero));
+        Timing.RunCoroutine(DamageCoroutine());
 
         response = "Armlet is enabled";
         return true;
     }
 
-    public override bool Deactivate(Hero hero, ArraySegment<string> arguments, out string response)
+    public override bool Deactivate(ArraySegment<string> arguments, out string response)
     {
-        hero.HeroStatistics.AddOrReduceStatistics(Values, true);
+        Owner.HeroStatistics.AddOrReduceStatistics(Values, true);
 
-        Timing.RunCoroutine(DamageCoroutine(hero));
+        Timing.RunCoroutine(DamageCoroutine());
 
         response = "Armlet is disabled";
         return true;
@@ -93,7 +93,7 @@ public class UnholyStrength : ToggleAbility
 
         while (IsActive)
         {
-            hero.TakeDamage(hero, 45, DamageType.Pure, false);
+            Owner.TakeDamage(Owner, 45, DamageType.Pure, false);
 
             yield return Timing.WaitForSeconds(1);
         }
@@ -127,14 +127,12 @@ public class GreaterBash : PassiveAbility, ILevelValues
 
     public static string SoundsPath = Plugin.Instance.SoundsPath + "\\spirit_breaker\\greater_bash";
 
-    public override void Register(Hero owner)
+    public override void Register()
     {
         Events.Handlers.Hero.Attacking += OnAttack;
-
-        base.RegisterOwner(owner);
     }
 
-    public override void Unregister(Hero owner)
+    public override void Unregister()
     {
         Events.Handlers.Hero.Attacking -= OnAttack;
     }
