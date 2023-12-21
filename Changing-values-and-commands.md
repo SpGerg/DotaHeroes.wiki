@@ -30,8 +30,6 @@ meathook:
 
 Values ​​are taken from level one to level N.
 
-You can also see other values ​​in the config.
-
 You can change heroes have abilities, attributes, etc.
 
 # Admin commands (/hero_admin)
